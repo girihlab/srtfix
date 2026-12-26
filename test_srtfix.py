@@ -21,6 +21,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(len(cues), 1)
         self.assertIn("\nHi <i>there</i>\n", to_srt(cues))
 
+    def test_only_vtt_tags_are_removed(self):
+        text = "10 < 20 > 5 <c.red>x</c> <00:00:01.500><font color=red>y</font>"
+        self.assertIn("\n10 < 20 > 5 x <font color=red>y</font>\n", to_srt([Cue(0, 1, text)]))
+
     def test_shift(self):
         self.assertEqual(shift([Cue(0, 1000, "a"), Cue(500, 3000, "b")], -1000), [Cue(0, 2000, "b")])
 

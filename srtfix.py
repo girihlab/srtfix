@@ -68,7 +68,7 @@ def _stamp(ms, sep):
 
 
 def to_srt(cues):
-    strip = lambda t: re.sub(r"</?(?!/?[ibu]>)[^<>\n]+>", "", t)
+    strip = lambda t: re.sub(r"</?(?:c|v|lang|ruby|rt)\b[^<>\n]*>|<\d[\d:.]+>", "", t)
     return "\n".join(
         f"{n}\n{_stamp(c.start, ',')} --> {_stamp(c.end, ',')}\n{strip(c.text)}\n" for n, c in enumerate(cues, 1)
     )
